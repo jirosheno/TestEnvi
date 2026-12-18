@@ -1,0 +1,56 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.RandomForest -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     Project29_Fact_Asset_Daily_Telemetry-weka.filters.unsupervised.attribute.Remove-R1-2,13
+Instances:    10000
+Attributes:   11
+              Asset_Category
+              Location_Building
+              Component_Category
+              Expected_Lifespan_Hours
+              Total_Operating_Hours
+              Component_Wear_Ratio
+              Avg_Operating_Temperature_C
+              Peak_Vibration_Amplitude_mm_s
+              Avg_Pressure_Bar
+              Anomaly_Event_Count
+              Failure_Risk_Class
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1 -do-not-check-capabilities
+
+Time taken to build model: 2.01 seconds
+
+=== Stratified cross-validation ===
+=== Summary ===
+
+Correctly Classified Instances        9253               92.53   %
+Incorrectly Classified Instances       747                7.47   %
+Kappa statistic                          0.8221
+Mean absolute error                      0.0714
+Root mean squared error                  0.1886
+Relative absolute error                 25.501  %
+Root relative squared error             50.4135 %
+Total Number of Instances            10000     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.835    0.017    0.836      0.835    0.835      0.818    0.990     0.922     Critical_30d
+                 0.778    0.045    0.777      0.778    0.777      0.732    0.967     0.830     Warning
+                 0.971    0.082    0.971      0.971    0.971      0.889    0.991     0.996     Normal
+Weighted Avg.    0.925    0.070    0.925      0.925    0.925      0.856    0.987     0.961     
+
+=== Confusion Matrix ===
+
+    a    b    c   <-- classified as
+  798  158    0 |    a = Critical_30d
+  157 1304  216 |    b = Warning
+    0  216 7151 |    c = Normal
+
