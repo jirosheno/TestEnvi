@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111317">
+    <meta name="api-base" content="http://127.0.0.1:8000/api">
+    <script>try{document.documentElement.dataset.language=localStorage.getItem('neighborhoodly-language')==='tr'?'tr':'en';document.documentElement.lang=document.documentElement.dataset.language}catch{document.documentElement.dataset.language='en'}</script>
+    <title>
+      Neighborhoodly — Ankara, understood together
+    </title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+  <body>
+    <div class="ambient">
+    </div>
+    <header class="top">
+      <a class="brand" href="#home">
+        Neighborhoodly
+        <span class="dot">
+          .
+        </span>
+      </a>
+      <nav id="nav">
+        <a href="#explore">
+          Explore
+        </a>
+        <a href="#facilities">
+          Facilities
+        </a>
+        <a href="#community">
+          Community
+        </a>
+        <a href="#complaints">
+          Complaints
+        </a>
+        <a href="#insights">
+          Insights
+        </a>
+        <a href="#about">
+          About
+        </a>
+      </nav>
+      <div class="tools">
+        <button id="theme" class="icon" title="Toggle theme">
+          <i data-lucide="sun-moon" aria-hidden="true"></i>
+        </button>
+        <button id="language-toggle" class="icon language-toggle" type="button" aria-label="Change language" title="Change language">EN</button>
+        <button id="notifications" class="icon" title="Notifications">
+          <i data-lucide="bell" aria-hidden="true"></i>
+        </button>
+        <button id="account" class="pill">
+          Sign in
+        </button>
+        <button class="menu" id="menu">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+    <main id="app">
+      <section class="hero" id="home">
+        <p class="eyebrow" id="today">
+        </p>
+        <h1>
+          Know the place
+          <br>
+          you
+          <em>
+            call home.
+          </em>
+        </h1>
+        <p class="lead">
+          A clearer view of Ankara’s neighborhoods, built around local knowledge, useful data, and everyday voices.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#explore">
+            Explore neighborhoods
+            <span>
+              ↗
+            </span>
+          </a>
+          <a class="text-link" href="#about">
+            How Neighborhoodly works
+          </a>
+        </div>
+        <div class="hero-note">
+          <span class="pulse">
+          </span>
+          Discover your neighborhood. Understand your community.
+        </div>
+        <div class="hero-carousel" aria-label="Scenes from Ankara">
+          <figure class="hero-slide is-active"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20street%20in%20Ankara.jpg?width=1400" alt="A city street in Ankara" fetchpriority="high"><figcaption>Ankara streets · <a href="https://commons.wikimedia.org/wiki/File:A_street_in_Ankara.jpg" target="_blank" rel="noopener">Vikiçizer</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+          <figure class="hero-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Botanik%20Park%C4%B1.jpg?width=1400" alt="Green paths in Ankara Botanic Park" loading="lazy"><figcaption>Neighborhood green spaces · <a href="https://commons.wikimedia.org/wiki/File:Botanik_Park%C4%B1.jpg" target="_blank" rel="noopener">Nightfirex</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+          <figure class="hero-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Se%C4%9Fmenler%20Park%C4%B1.jpg?width=1400" alt="A landscaped path at Seğmenler Park" loading="lazy"><figcaption>Local places · <a href="https://commons.wikimedia.org/wiki/File:Se%C4%9Fmenler_Park%C4%B1.jpg" target="_blank" rel="noopener">Roaa amer zatari</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+          <div class="carousel-status"><span class="pulse" aria-hidden="true"></span><span class="sr-only">Automatically changing Ankara photographs</span></div>
+        </div>
+      </section>
+      <section class="stats" id="stats">
+      </section>
+      <section class="section map-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">
+              THE CITY, IN CONTEXT
+            </p>
+            <h2>
+              Neighborhood signals
+            </h2>
+          </div>
+          <div class="map-toggle">
+            <button class="selected" id="markers">
+              Places
+            </button>
+            <button id="heat">
+              Heatmap
+            </button>
+            <select id="map-category" aria-label="Filter map category"><option value="">All categories</option></select>
+          </div>
+        </div>
+        <div id="map">
+        </div>
+        <p class="caption">
+          Neighborhood center markers and publicly shared report locations. Scores and seeded records are illustrative, not official measurements. © OpenStreetMap contributors.
+        </p>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">
+              START WITH A PLACE
+            </p>
+            <h2>
+              Explore Ankara
+            </h2>
+          </div>
+          <a class="text-link" href="#explore">
+            All neighborhoods ↗
+          </a>
+        </div>
+        <div id="featured" class="cards">
+        </div>
+      </section>
+      <section class="section community-preview">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">
+              FROM THE COMMUNITY
+            </p>
+            <h2>
+              Local conversations
+            </h2>
+          </div>
+          <a class="text-link" href="#community">
+            Join the discussion ↗
+          </a>
+        </div>
+        <div id="preview" class="posts">
+        </div>
+      </section>
+      <footer>
+        <a class="brand" href="#home">
+          Neighborhoodly
+          <span class="dot">
+            .
+          </span>
+        </a>
+        <span>
+        Neighborhood information platform · Ankara, Türkiye
+        </span>
+        <a href="http://127.0.0.1:8000/api/rules.pdf" target="_blank">
+          Community Rules PDF
+        </a>
+      </footer>
+    </main>
+    <dialog id="account-dialog">
+      <button id="account-close" class="icon dialog-close" aria-label="Close">
+        ×
+      </button>
+      <div id="login-panel">
+        <p class="eyebrow">
+          WELCOME BACK
+        </p>
+        <h2>
+          Sign in
+        </h2>
+        <form id="login-form">
+          <label>
+            Username or email
+            <input name="username" required autocomplete="username">
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" required autocomplete="current-password">
+          </label>
+          <button class="button primary">
+            Sign in
+          </button>
+        </form>
+        <button id="show-register" class="text-button">
+          Create an account
+        </button>
+      </div>
+      <div id="register-panel" class="hidden">
+        <p class="eyebrow">
+          JOIN YOUR NEIGHBORHOOD
+        </p>
+        <h2>
+          Create account
+        </h2>
+        <form id="register-form">
+          <label>
+            Full name
+            <input name="name" required maxlength="100">
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label>
+            Username
+            <input name="username" required maxlength="60" autocomplete="username">
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" required minlength="10" autocomplete="new-password">
+          </label>
+          <label>
+            Confirm password
+            <input name="confirm" type="password" required minlength="10" autocomplete="new-password">
+          </label>
+          <label class="check">
+            <input name="agree" type="checkbox" required>
+            <span>
+              I have read and agree to the
+              <a href="http://127.0.0.1:8000/api/rules.pdf" target="_blank">
+                Community Rules PDF
+              </a>
+              .
+            </span>
+          </label>
+          <button class="button primary">
+            Register
+          </button>
+        </form>
+        <button id="show-login" class="text-button">
+          Back to sign in
+        </button>
+      </div>
+      <p id="account-message" class="caption" aria-live="polite">
+      </p>
+    </dialog>
+    <dialog id="notifications-dialog">
+      <h3>
+        Notifications
+      </h3>
+      <div id="notification-list">
+      </div>
+      <button id="notifications-close" class="pill">
+        Close
+      </button>
+    </dialog>
+    <button id="assistant-launch" class="assistant-launch" type="button"><i class="spark" data-lucide="sparkles" aria-hidden="true"></i>Ask Neighborhoodly</button>
+    <aside id="chat" class="chat hidden">
+      <div class="chat-head">
+        <strong>
+          Neighborhoodly AI
+        </strong>
+        <div>
+          <button id="new-conversation" class="text-button">
+            New
+          </button>
+          <button id="close-chat" class="icon">
+            ×
+          </button>
+        </div>
+      </div>
+      <div id="messages" class="messages">
+        <div class="bubble bot">
+          Ask about neighborhoods, scores, or reported issues. Answers describe records currently held by this platform.
+        </div>
+      </div>
+      <form id="ask">
+        <input id="question" aria-label="Ask a neighborhood question" placeholder="Ask about Ankara…" required>
+        <button class="send">
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+        </button>
+      </form>
+    </aside>
+    <div id="assistant-greeting" class="assistant-greeting">
+      <button id="dismiss-greeting" aria-label="Dismiss greeting">
+        ×
+      </button>
+      Need help understanding your neighborhood? Ask about areas, local services, or reported issues.
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite">
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js">
+    </script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="js/app.js">
+    </script>
+  </body>
+</html>
